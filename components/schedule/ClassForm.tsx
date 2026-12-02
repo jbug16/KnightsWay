@@ -18,7 +18,7 @@ type ClassFormProps = {
 };
 
 export default function ClassForm({ visible, onClose }: ClassFormProps) {
-	const { refreshClasses } = useClasses();
+	const { classes, refreshClasses } = useClasses();
 	const [courseCode, setCourseCode] = useState("");
 	const [sections, setSections] = useState<CourseSection[]>([]);
 	const [picked, setPicked] = useState<CourseSection | null>(null);
@@ -53,6 +53,15 @@ export default function ClassForm({ visible, onClose }: ClassFormProps) {
 
 	async function handleAddClass() {
 		if (picked === null) {
+			return;
+		}
+
+		// don't let the same section be added twice
+		const alreadyAdded = classes.some(
+			(item) => item.course_code === picked.courseCode && item.section === picked.section,
+		);
+		if (alreadyAdded) {
+			alert("You already added this section.");
 			return;
 		}
 
