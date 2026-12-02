@@ -1,6 +1,6 @@
 import { useNavigation } from "expo-router";
 import { useEffect, useState } from "react";
-import { Keyboard, ScrollView, StyleSheet, View } from "react-native";
+import { Keyboard, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 // My custom components
@@ -8,7 +8,6 @@ import CampusMap from "../../components/map/CampusMap";
 import PlaceSheet from "../../components/map/PlaceSheet";
 import SearchResults from "../../components/map/SearchResults";
 import NextClassSheet from "../../components/schedule/NextClassSheet";
-import Chip from "../../components/ui/Chip";
 import SearchBar from "../../components/ui/SearchBar";
 import { Colors } from "../../constants/colors";
 import { Spacing } from "../../constants/spacing";
@@ -77,19 +76,6 @@ export default function Index() {
 				)
 			) : (
 				<>
-					<ScrollView
-						horizontal
-						showsHorizontalScrollIndicator={false}
-						style={styles.filterRow}
-						contentContainerStyle={styles.filterContent}
-						onTouchStart={Keyboard.dismiss}
-					>
-						<Chip label="Classes" icon="school" />
-						<Chip label="Parking" icon="car" />
-						<Chip label="Buildings" icon="home" />
-						<Chip label="Bus Stops" icon="bus" />
-					</ScrollView>
-
 					<View style={styles.mapContainer}>
 						<CampusMap selectedPlace={selectedPlace} />
 						{selectedPlace ? (
@@ -138,18 +124,6 @@ const styles = StyleSheet.create({
 	searchScreen: {
 		flex: 1,
 		backgroundColor: Colors.background,
-	},
-
-	filterRow: {
-		flexGrow: 0,
-	},
-
-	filterContent: {
-		flexDirection: "row",
-		alignItems: "center",
-		gap: Spacing.sm,
-		paddingHorizontal: Spacing.sm,
-		paddingBottom: Spacing.sm,
 	},
 
 	cardContainer: {},
