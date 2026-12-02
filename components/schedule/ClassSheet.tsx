@@ -27,7 +27,16 @@ export default function ClassSheet({ item, onClose }: ClassSheetProps) {
 		<BottomSheet title={item.course_code} onClose={onClose}>
 			<ClassSummary courseCode={item.course_code} meetings={item.meetings} showTag={false} />
 			<View style={styles.buttonContainer}>
-				<Button variant="secondary" label="Indoor Map" icon="map-outline" />
+				<Button
+					variant="secondary"
+					label="Indoor Map"
+					icon="map-outline"
+					onPress={() =>
+						alert(
+							"Indoor Map is coming soon. It will show a floor plan of the building with your classroom marked.",
+						)
+					}
+				/>
 				<Button
 					variant="primary"
 					label="Navigate"

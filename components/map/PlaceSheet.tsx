@@ -93,6 +93,13 @@ export default function PlaceSheet({ code, onClose, backdrop = false }: PlaceShe
 					variant="secondary"
 					label={isParking ? "Log Spot" : "Indoor Map"}
 					icon={isParking ? "save-outline" : "map-outline"}
+					onPress={() =>
+						alert(
+							isParking
+								? "Log Spot is coming soon. It will let you mark where you parked so you can find your car later."
+								: "Indoor Map is coming soon. It will show a floor plan of the building with your classroom marked.",
+						)
+					}
 				/>
 				<Button
 					variant="primary"

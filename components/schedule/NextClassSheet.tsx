@@ -106,7 +106,16 @@ export default function NextClassSheet({ isOpen = true, onOpen, onClose }: NextC
 				<View>
 					<ClassSummary courseCode={next.courseCode} meetings={[next.meeting]} />
 					<View style={styles.buttonContainer}>
-						<Button variant="secondary" label="Indoor Map" icon="map-outline" />
+						<Button
+							variant="secondary"
+							label="Indoor Map"
+							icon="map-outline"
+							onPress={() =>
+								alert(
+									"Indoor Map is coming soon. It will show a floor plan of the building with your classroom marked.",
+								)
+							}
+						/>
 						<Button
 							variant="primary"
 							label="Navigate"
