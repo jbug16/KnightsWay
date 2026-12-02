@@ -1,5 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
-import { StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Colors } from "../../constants/colors";
 import { Fonts } from "../../constants/fonts";
 import { Sizing } from "../../constants/sizing";
@@ -10,9 +10,10 @@ type ParkingRowProps = {
 	name?: string;
 	status?: number;
 	favorite?: boolean;
+	onPress?: () => void;
 };
 
-export default function ParkingRow({ name, status, favorite = false }: ParkingRowProps) {
+export default function ParkingRow({ name, status, favorite = false, onPress }: ParkingRowProps) {
 	// green if there's room
 	// orange-ish if it's kinda full
 	// red if it's nearly full
@@ -26,7 +27,7 @@ export default function ParkingRow({ name, status, favorite = false }: ParkingRo
 					: Colors.error;
 
 	return (
-		<View style={[styles.card, favorite && styles.favorite]}>
+		<Pressable onPress={onPress} style={[styles.card, favorite && styles.favorite]}>
 			<Ionicons
 				name={favorite ? "star" : "car-outline"}
 				size={Sizing.iconLarge}
@@ -40,7 +41,7 @@ export default function ParkingRow({ name, status, favorite = false }: ParkingRo
 				</View>
 			</View>
 			<Ionicons name="chevron-forward" size={Sizing.iconMed} color={Colors.textSecondary} />
-		</View>
+		</Pressable>
 	);
 }
 

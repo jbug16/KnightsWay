@@ -13,7 +13,7 @@ import { Typography } from "../../constants/typography";
 import buildings from "../../data/buildings.json";
 import { openMaps } from "../../services/openMaps";
 import { parkingSpots } from "../../services/parkingSpots";
-import { Place } from "../../services/placeSearch";
+import { isParkingPlace, Place } from "../../services/placeSearch";
 import BottomSheet from "../ui/BottomSheet";
 import Button from "../ui/buttons/Button";
 import CloseButton from "../ui/buttons/CloseButton";
@@ -29,12 +29,8 @@ type Detail = {
 type PlaceSheetProps = {
 	code: string;
 	onClose: () => void;
+	backdrop?: boolean; // dim the screen and block user input
 };
-
-function isParkingPlace(name: string) {
-	const label = name.toLowerCase();
-	return label.includes("garage") || label.includes("lot");
-}
 
 function detailsFor(place: Place) {
 	const rows: Detail[] = [];
@@ -66,7 +62,7 @@ function findBuilding(code: string) {
 	return null;
 }
 
-export default function PlaceSheet({ code, onClose }: PlaceSheetProps) {
+export default function PlaceSheet({ code, onClose, backdrop = false }: PlaceSheetProps) {
 	const building = findBuilding(code);
 	if (!building) {
 		return null;
@@ -76,7 +72,7 @@ export default function PlaceSheet({ code, onClose }: PlaceSheetProps) {
 	const details = detailsFor(building);
 
 	return (
-		<BottomSheet onClose={onClose} backdrop={false}>
+		<BottomSheet onClose={onClose} backdrop={backdrop}>
 			<View style={styles.header}>
 				<Text style={styles.title}>{building.name}</Text>
 				<CloseButton onPress={onClose} />

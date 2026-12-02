@@ -25,6 +25,17 @@ function nameMatches(typed: string, place: Place) {
 	return name.includes(query) || code.includes(query);
 }
 
+// parking names include "garage" or "lot"
+export function isParkingPlace(name: string) {
+	const label = name.toLowerCase();
+	return label.includes("garage") || label.includes("lot");
+}
+
+// every garage/lot in the json
+export function findParking(): Place[] {
+	return (buildings as Place[]).filter((place) => isParkingPlace(place.name));
+}
+
 export function findPlaces(query: string): Place[] {
 	const matches: Place[] = [];
 
