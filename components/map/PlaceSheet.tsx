@@ -11,6 +11,7 @@ import { Sizing } from "../../constants/sizing";
 import { Spacing } from "../../constants/spacing";
 import { Typography } from "../../constants/typography";
 import buildings from "../../data/buildings.json";
+import { openMaps } from "../../services/openMaps";
 import { parkingSpots } from "../../services/parkingSpots";
 import { Place } from "../../services/placeSearch";
 import BottomSheet from "../ui/BottomSheet";
@@ -97,7 +98,12 @@ export default function PlaceSheet({ code, onClose }: PlaceSheetProps) {
 					label={isParking ? "Save Spot" : "Indoor Map"}
 					icon={isParking ? "save-outline" : "map-outline"}
 				/>
-				<Button variant="primary" label="Navigate" icon="navigate-outline" />
+				<Button
+					variant="primary"
+					label="Navigate"
+					icon="navigate-outline"
+					onPress={() => openMaps(building.latitude, building.longitude)}
+				/>
 			</View>
 		</BottomSheet>
 	);
