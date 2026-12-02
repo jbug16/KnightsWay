@@ -95,7 +95,7 @@ export default function PlaceSheet({ code, onClose }: PlaceSheetProps) {
 			<View style={styles.buttonContainer}>
 				<Button
 					variant="secondary"
-					label={isParking ? "Save Spot" : "Indoor Map"}
+					label={isParking ? "Log Spot" : "Indoor Map"}
 					icon={isParking ? "save-outline" : "map-outline"}
 				/>
 				<Button
