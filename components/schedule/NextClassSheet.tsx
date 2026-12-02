@@ -8,6 +8,9 @@ import { Sizing } from "../../constants/sizing";
 import { Spacing } from "../../constants/spacing";
 import { Typography } from "../../constants/typography";
 import { useClasses } from "../../contexts/ClassesContext";
+import buildings from "../../data/buildings.json";
+import { openMaps } from "../../services/openMaps";
+import { Place } from "../../services/placeSearch";
 import { Class } from "../../types/Class";
 import { ClassMeeting } from "../../types/ClassMeeting";
 import BottomSheet from "../ui/BottomSheet";
@@ -20,6 +23,11 @@ import ClassSummary from "./helpers/ClassSummary";
 function minutes(time: string) {
 	const [hour, minute] = time.split(":").map(Number);
 	return hour * 60 + minute;
+}
+
+// find the building of the current class in the json
+function findBuilding(code: string) {
+	return (buildings as Place[]).find((b) => b.code === code) ?? null;
 }
 
 // find the next class on the same day
@@ -99,7 +107,21 @@ export default function NextClassSheet({ isOpen = true, onOpen, onClose }: NextC
 					<ClassSummary courseCode={next.courseCode} meetings={[next.meeting]} />
 					<View style={styles.buttonContainer}>
 						<Button variant="secondary" label="Indoor Map" icon="map-outline" />
-						<Button variant="primary" label="Navigate" icon="navigate-outline" />
+						<Button
+							variant="primary"
+							label="Navigate"
+							icon="navigate-outline"
+							onPress={() => {
+								const place = findBuilding(next.meeting.building);
+								// this place DNE, give user alert (this shouldn't happen but just in case...)
+								if (!place) {
+									alert("Location not found for this class.");
+									return;
+								}
+								// else open the map with the location
+								openMaps(place.latitude, place.longitude);
+							}}
+						/>
 					</View>
 				</View>
 			) : (
