@@ -56,12 +56,17 @@ export default function ClassForm({ visible, onClose }: ClassFormProps) {
 			return;
 		}
 
-		// insert the data to the db
-		await addClass(picked.courseCode, picked.section, picked.meetings);
-		// refresh the page
-		await refreshClasses();
-		// close the form
-		handleClose();
+		try {
+			// insert the data to the db
+			await addClass(picked.courseCode, picked.section, picked.meetings);
+			// refresh the page
+			await refreshClasses();
+			// close the form
+			handleClose();
+			alert("Class added successfully.");
+		} catch {
+			alert("Could not save class. Please try again.");
+		}
 	}
 
 	let title = "Add class";
