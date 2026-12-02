@@ -1,5 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
-import { StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 import { Colors } from "../../constants/colors";
 import { Sizing } from "../../constants/sizing";
 import { Spacing } from "../../constants/spacing";
@@ -9,16 +9,17 @@ import ClassSummary from "./helpers/ClassSummary";
 
 type ClassRowProps = {
 	item: Class;
+	onPress?: () => void;
 };
 
-export default function ClassRow({ item }: ClassRowProps) {
+export default function ClassRow({ item, onPress }: ClassRowProps) {
 	return (
-		<View style={styles.card}>
+		<Pressable onPress={onPress} style={styles.card}>
 			<View style={styles.cardInfo}>
 				<ClassSummary courseCode={item.course_code} meetings={item.meetings} showTag={false} />
 			</View>
 			<Ionicons name="chevron-forward" size={Sizing.iconMed} color={Colors.textSecondary} />
-		</View>
+		</Pressable>
 	);
 }
 
