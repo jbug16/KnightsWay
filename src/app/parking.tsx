@@ -1,8 +1,7 @@
-import { ScrollView, StyleSheet, View } from "react-native";
+import { ScrollView, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import ParkingRow from "../../components/parking/ParkingRow";
 import ScreenHeader from "../../components/ui/ScreenHeader";
-import SearchBar from "../../components/ui/SearchBar";
 import { Colors } from "../../constants/colors";
 import { Spacing } from "../../constants/spacing";
 
@@ -10,10 +9,6 @@ export default function ParkingScreen() {
 	return (
 		<SafeAreaView style={styles.container} edges={["top"]}>
 			<ScreenHeader title="Parking" />
-
-			<View style={styles.search}>
-				<SearchBar />
-			</View>
 
 			<ScrollView style={styles.list} contentContainerStyle={styles.listContent}>
 				<ParkingRow favorite name="Garage A" status={50} />
@@ -30,11 +25,6 @@ const styles = StyleSheet.create({
 	container: {
 		flex: 1,
 		backgroundColor: Colors.background,
-	},
-
-	search: {
-		paddingHorizontal: Spacing.base,
-		paddingBottom: Spacing.base,
 	},
 
 	list: {
