@@ -51,7 +51,7 @@ export default function ScheduleScreen() {
 				<View style={styles.empty}>
 					<Ionicons
 						name="alert-circle-outline"
-						size={Sizing.iconLarge}
+						size={Sizing.iconXLarge}
 						color={Colors.textSecondary}
 					/>
 					<Text style={styles.emptyText}>Add a class to build your schedule</Text>
@@ -60,14 +60,14 @@ export default function ScheduleScreen() {
 				<View style={styles.empty}>
 					<Ionicons
 						name="alert-circle-outline"
-						size={Sizing.iconLarge}
+						size={Sizing.iconXLarge}
 						color={Colors.textSecondary}
 					/>
 					<Text style={styles.emptyText}>Please select a day to view your schedule</Text>
 				</View>
 			) : visibleClasses.length === 0 ? (
 				<View style={styles.empty}>
-					<Ionicons name="happy-outline" size={Sizing.iconLarge} color={Colors.textSecondary} />
+					<Ionicons name="happy-outline" size={Sizing.iconXLarge} color={Colors.textSecondary} />
 					<Text style={styles.emptyText}>Yay! You have no class this day</Text>
 				</View>
 			) : (

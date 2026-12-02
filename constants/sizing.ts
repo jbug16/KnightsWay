@@ -4,7 +4,8 @@ export const Sizing = {
 	inputHeight: 48,
 	iconSmall: 18,
 	iconMed: 24,
-	iconLarge: 48,
+	iconLarge: 32,
+	iconXLarge: 48,
 	iconBackground: 64,
 
 	radiusSmall: 4,

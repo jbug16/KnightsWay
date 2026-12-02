@@ -68,7 +68,7 @@ export default function ClassSummary({ showTag = true, courseCode, meetings }: C
 		<View style={styles.container}>
 			{/* icon */}
 			<View style={styles.classIcon}>
-				<Ionicons name="school" size={Sizing.iconLarge} color={Colors.black} />
+				<Ionicons name="school" size={Sizing.iconXLarge} color={Colors.black} />
 			</View>
 			{/* course code */}
 			<View style={styles.classInfo}>

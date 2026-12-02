@@ -12,7 +12,7 @@ export default function SettingsScreen() {
 			<ScreenHeader title="Settings" />
 
 			<ScrollView style={styles.list} contentContainerStyle={styles.listContent}>
-				<SettingsRow icon="square-outline" label="Permit Type" value="Student" />
+				<SettingsRow icon="card-outline" label="Permit Type" value="Student" />
 				<SettingsRow icon="sunny-outline" label="App Appearance" value="Light" />
 				<SettingsRow icon="notifications-outline" label="Notifications" toggle />
 				<SettingsRow icon="chatbubble-outline" label="Send Feedback" chevron />

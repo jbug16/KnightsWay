@@ -24,7 +24,7 @@ export default function SettingsRow({
 }: SettingsRowProps) {
 	return (
 		<View style={styles.card}>
-			<Ionicons name={icon} size={Sizing.iconMed} color={Colors.black} />
+			<Ionicons name={icon} size={Sizing.iconLarge} color={Colors.black} />
 			<View style={styles.info}>
 				<Text style={styles.label}>{label}</Text>
 				{value ? (

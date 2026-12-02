@@ -13,17 +13,29 @@ type ParkingRowProps = {
 };
 
 export default function ParkingRow({ name, status, favorite = false }: ParkingRowProps) {
+	// green if there's room
+	// orange-ish if it's kinda full
+	// red if it's nearly full
+	const dotColor =
+		status === undefined
+			? Colors.textSecondary
+			: status < 50
+				? Colors.success
+				: status < 85
+					? Colors.warning
+					: Colors.error;
+
 	return (
 		<View style={[styles.card, favorite && styles.favorite]}>
 			<Ionicons
-				name={favorite ? "star" : "square-outline"}
-				size={Sizing.iconMed}
+				name={favorite ? "star" : "car-outline"}
+				size={Sizing.iconLarge}
 				color={Colors.black}
 			/>
 			<View style={styles.info}>
 				<Text style={styles.name}>{name}</Text>
 				<View style={styles.status}>
-					<Ionicons name="ellipse-outline" size={Sizing.iconSmall} color={Colors.textSecondary} />
+					<Ionicons name="ellipse" size={Sizing.iconSmall} color={dotColor} />
 					<Text style={styles.statusText}>{status?.toString()}% Full</Text>
 				</View>
 			</View>
